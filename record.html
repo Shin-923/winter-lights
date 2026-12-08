@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>채보 녹음</title>
+  <style>body{color:#eef3f7;background:#141c30;max-width:46rem;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6}button,select,input{font:inherit}button{color:#2a2320;cursor:pointer;background:#ffcf7a;border:0;border-radius:8px;padding:.5rem 1.2rem}button:disabled{opacity:.4}textarea{color:#eef3f7;background:#0f1526;border:1px solid #3a4a72;border-radius:8px;width:100%;height:12rem;font-family:ui-monospace,monospace;font-size:.8rem}.lanes{grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0;display:grid}.lanes div{text-align:center;background:#1e2a48;border-radius:8px;padding:1.2rem 0;font-size:1.4rem}.lanes div.on{color:#2a2320;background:#ffcf7a}.row{flex-wrap:wrap;align-items:center;gap:.75rem;display:flex}.muted{opacity:.7;font-size:.9rem}</style>
+  <script type="module" crossorigin src="./assets/record-CvVMSlZ1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/audio-CPfPucI4.js">
+</head>
+<body>
+  <h1>채보 녹음</h1>
+  <p>PC에서 씁니다. 곡을 틀고 <b>D F J K</b> 키로 멜로디를 따라 치세요. 0.2초 넘게 누르면 롱노트가 됩니다.
+    끝나면 아래 글자를 복사해서 <code>src/stages.js</code>의 해당 스테이지 <code>chart:</code> 자리에 붙여넣으면 됩니다.</p>
+  <div class="row">
+    <label>곡 파일 <input id="file" type="file" accept="audio/*" /></label>
+    <label>재생 속도
+      <select id="rate">
+        <option value="1">1배</option>
+        <option value="0.75">0.75배</option>
+        <option value="0.5">0.5배</option>
+      </select>
+    </label>
+  </div>
+  <p class="muted">느리게 틀어도 기록은 원래 곡 시간으로 저장됩니다.</p>
+  <h2>자동 초안</h2>
+  <p class="muted">곡을 분석해 노트를 자동으로 찍습니다. 박자는 잘 맞지만 '어느 소리를 칠지'는 기계가 고른 것이라, 들어보고 마음에 안 들면 아래에서 직접 녹음하세요.</p>
+  <div class="row">
+    <label>노트 양
+      <select id="density">
+        <option value="1.1">적게</option>
+        <option value="1.6" selected>보통</option>
+        <option value="2.2">많게</option>
+      </select>
+    </label>
+    <button id="auto" disabled>자동 초안 만들기</button>
+    <button id="preview" disabled>초안 들어보기</button>
+  </div>
+  <h2>직접 녹음</h2>
+  <div class="row">
+    <button id="go" disabled>녹음 시작</button>
+    <button id="stop" disabled>멈춤</button>
+    <span id="status" class="muted"></span>
+  </div>
+  <div class="lanes"><div>D</div><div>F</div><div>J</div><div>K</div></div>
+  <textarea id="out" readonly placeholder="녹음이 끝나면 여기에 채보가 나옵니다"></textarea>
+  <div class="row"><button id="copy" disabled>복사</button><span id="count" class="muted"></span></div>
+</body>
+</html>

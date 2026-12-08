@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#141c30" />
+  <title>크리스마스 리듬</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-BMjHFr2i.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/audio-CPfPucI4.js">
+  <link rel="modulepreload" crossorigin href="./assets/seal-t5bmF-3u.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-CezeBiqG.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <section id="start" class="screen active">
+    <p id="gift-to" class="gift-to reveal"></p>
+    <h1 id="gift-title" class="title reveal"></h1>
+    <p id="inapp" class="warn" hidden>카카오톡 안에서 열려 있어요. 소리가 안 나올 수 있으니 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 크롬으로 열어주세요.</p>
+    <p id="content-msg" class="warn" role="alert" hidden></p>
+    <button id="btn-start" class="primary reveal">시작하기</button>
+    <p class="hint reveal">스피커나 유선 이어폰을 추천해요</p>
+  </section>
+
+  <section id="calib" class="screen">
+    <h2>박자 맞추기</h2>
+    <p>종소리가 울릴 때마다 화면을 두드려주세요.<br />폰마다 소리가 늦게 나오는 정도가 달라서 한 번 맞춰야 해요.</p>
+    <div id="calib-pad" class="pad" role="button" tabindex="0">여기를 두드리기</div>
+    <p id="calib-status" class="hint" aria-live="polite"></p>
+    <div class="row">
+      <button id="btn-calib-go" class="primary">시작</button>
+      <button id="btn-calib-skip" class="ghost">건너뛰기</button>
+    </div>
+  </section>
+
+  <section id="modes" class="screen">
+    <h2 class="select-title">무엇을 할까요?</h2>
+    <div class="modes">
+      <button id="mode-story" class="mode-card"><b>이야기</b><span id="mode-story-sub"></span></button>
+      <button id="mode-box" class="mode-card"><b>음악만 즐기기</b><span id="mode-box-sub"></span></button>
+    </div>
+    <button id="mode-tut" class="link">처음이라면: 연습하기</button>
+  </section>
+
+  <section id="box" class="screen">
+    <div class="box-head">
+      <button id="box-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 class="select-title">음악만 즐기기</h2>
+    </div>
+    <div id="box-cats" class="chips" role="tablist" aria-label="카테고리"></div>
+    <div id="box-levels" class="seg" role="radiogroup" aria-label="난이도"></div>
+    <ol id="box-list" class="stages songs"></ol>
+    <p id="box-empty" class="hint" hidden></p>
+  </section>
+
+  <section id="select" class="screen">
+    <div class="box-head">
+      <button id="select-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 class="select-title">불이 켜질 날들</h2>
+    </div>
+    <p class="select-sub"><span id="select-progress" class="hint"></span> <button id="btn-letters" class="link">편지함</button> <button id="btn-ach" class="link">업적</button></p>
+    <ol id="stage-list" class="stages"></ol>
+    <details class="settings">
+      <summary>설정</summary>
+      <label>노트 속도 <input id="set-speed" type="range" min="1" max="10" step="1" /> <output id="out-speed"></output></label>
+      <label><input id="set-hitsound" type="checkbox" /> 칠 때 종소리</label>
+      <p>박자 보정 <output id="out-offset"></output> <button id="btn-recalib" class="link">다시 맞추기</button></p>
+      <label id="mirror-row" hidden><input id="set-mirror" type="checkbox" /> 좌우 반전 (트리 완성 기념)</label>
+    </details>
+  </section>
+
+  <section id="play" class="screen">
+    <div class="hud">
+      <div class="hp" aria-label="체력"><div id="hp-bar"></div></div>
+      <button id="btn-pause" class="icon" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
+    </div>
+    <div id="combo" class="combo"></div>
+    <div id="judge-text" class="judge-text"></div>
+    <div id="judge-sub" class="judge-sub"></div>
+    <p id="coach" class="coach" aria-live="polite" hidden></p>
+    <p id="loading" class="hint center">곡을 불러오는 중…</p>
+    <figure id="photo-card" class="photo-card"><img alt="" hidden /><figcaption></figcaption></figure>
+    <div id="stage-intro" class="stage-intro" hidden>
+      <p class="si-num"></p>
+      <h2 class="si-title"></h2>
+      <img alt="" hidden />
+      <p class="si-cap"></p>
+      <p class="hint">누르면 바로 시작해요</p>
+    </div>
+  </section>
+
+  <section id="paused" class="screen overlay">
+    <h2>잠깐 멈춤</h2>
+    <p id="countdown" class="countdown"></p>
+    <div class="col">
+      <button id="btn-resume" class="primary">이어하기</button>
+      <button id="btn-retry" class="ghost">처음부터</button>
+      <button id="btn-quit" class="ghost">스테이지 목록</button>
+    </div>
+  </section>
+
+  <section id="failed" class="screen overlay">
+    <h2>아쉽다, 다시 해볼까요?</h2>
+    <div class="col">
+      <button id="btn-fail-retry" class="primary">다시 하기</button>
+      <button id="btn-nofail" class="ghost" hidden>실패 없이 하기</button>
+      <button id="btn-fail-quit" class="ghost">스테이지 목록</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen overlay">
+    <p id="res-rank" class="rank"></p>
+    <p id="res-acc" class="acc"></p>
+    <p id="res-detail" class="hint"></p>
+    <p id="res-tendency" class="hint"></p>
+    <p id="res-piece" class="piece"></p>
+    <blockquote id="res-note" class="letter"></blockquote>
+    <p id="res-ach" class="res-ach" aria-live="polite"></p>
+    <div class="col">
+      <button id="btn-next" class="primary">다음으로</button>
+      <button id="btn-res-retry" class="ghost">다시 하기</button>
+    </div>
+  </section>
+
+  <section id="ach" class="screen overlay">
+    <h2 class="select-title">업적</h2>
+    <p id="ach-count" class="hint"></p>
+    <ul id="ach-list" class="ach-list"></ul>
+    <button id="btn-ach-back" class="ghost">돌아가기</button>
+  </section>
+
+  <section id="ending" class="screen">
+    <article class="letter end-letter" aria-live="polite">
+      <p id="end-to" class="end-to"></p>
+      <div id="end-lines"></div>
+      <p id="end-from" class="end-from"></p>
+    </article>
+    <div class="row end-actions">
+      <button id="btn-save" class="primary">편지 이미지로 저장</button>
+      <button id="btn-end-back" class="ghost">스테이지 목록</button>
+    </div>
+    <p id="save-status" class="hint" aria-live="polite"></p>
+  </section>
+
+</body>
+</html>
