@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>유튜브 곡 시험</title>
+  <style>html,body{color:#eef3f7;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0d1322;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}#wrap{flex-direction:column;height:100dvh;display:flex}#video{aspect-ratio:16/9;background:#000;flex:none;width:100%;min-height:200px;max-height:42dvh}#video iframe{border:0;width:100%;height:100%;display:block}#stage{touch-action:none;flex:1;min-height:0;position:relative}#gl{width:100%;height:100%;display:block}#hud{text-align:center;pointer-events:none;position:absolute;inset:.6rem 0 auto}#title{opacity:.85;min-height:1.2rem;font-size:.9rem}#judge{color:#ffcf7a;min-height:1.6rem;font-size:1.3rem;font-weight:700}#combo{opacity:.85;min-height:1.2rem;font-size:.95rem}#bar{padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));background:#141c30;flex-wrap:wrap;flex:none;align-items:center;gap:.4rem;font-size:.85rem;display:flex}#bar button{font:inherit;color:#2a2320;background:#ffcf7a;border:0;border-radius:10px;min-height:44px;padding:0 .9rem}#bar button.sub{color:#eef3f7;background:#273150}#bar button:disabled{opacity:.4}#bar label{align-items:center;gap:.3rem;display:flex}#bar select{font:inherit;border:0;border-radius:8px;min-height:36px}#mascot{pointer-events:none;width:clamp(56px,12vw,84px);animation:2.4s ease-in-out infinite float;position:absolute;top:.4rem;right:.5rem}#mascot.bop{animation:.5s cubic-bezier(.2,.9,.3,1.4) hop}@keyframes float{50%{transform:translateY(-4px)}}@keyframes hop{40%{transform:translateY(-14px)scale(1.08)}}@media (prefers-reduced-motion:reduce){#mascot,#mascot.bop{animation:none}}#bar input{width:4.2rem;font:inherit;border:0;border-radius:8px;min-height:36px;padding:0 .4rem}#status{opacity:.8;flex:100%}@media (orientation:landscape) and (height<=540px){#wrap{grid-template-rows:auto 1fr;grid-template-columns:minmax(356px,42vw) 1fr;display:grid}#video{grid-area:1/1;max-height:none}#bar{grid-area:2/1;align-content:start}#stage{grid-area:1/2/3}}</style>
+  <script type="module" crossorigin src="./assets/yt-CGiDqGx_.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-4nA5LRJ4.js">
+  <link rel="modulepreload" crossorigin href="./assets/mascot-D44NVElp.js">
+  <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
+</head>
+<body>
+  <div id="wrap">
+    <div id="video"><div id="player"></div></div>
+    <div id="stage">
+      <canvas id="gl"></canvas>
+      <img id="mascot" alt="" aria-hidden="true" />
+      <div id="hud"><div id="title"></div><div id="judge"></div><div id="combo"></div></div>
+    </div>
+    <div id="bar">
+      <button id="back" class="sub" hidden>목록으로</button>
+      <button id="play" disabled>플레이</button>
+      <button id="rec" class="sub">노트 녹음</button>
+      <button id="stop" class="sub" disabled>멈춤</button>
+      <button id="copy" class="sub" disabled>노트 복사</button>
+      <label id="rate-row">녹음 속도 <select id="rate"><option value="1">1배</option><option value="0.75" selected>0.75배</option><option value="0.5">0.5배</option></select></label>
+      <label>박자 보정 <input id="offset" type="number" step="10" value="0" />ms</label>
+      <div id="status">영상을 불러오는 중…</div>
+    </div>
+  </div>
+</body>
+</html>

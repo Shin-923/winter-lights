@@ -1,0 +1,1 @@
+function e(e){let t=[],n={};for(let r of[...e].sort((e,t)=>e.t-t.t))r.t<0||n[r.lane]!==void 0&&r.t-n[r.lane]<.08||(n[r.lane]=r.t,t.push({t:+r.t.toFixed(4),lane:r.lane,d:+(r.d||0).toFixed(4)}));return t}export{e as t};

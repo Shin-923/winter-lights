@@ -8,10 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-1m723RyV.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/audio-CPfPucI4.js">
-  <link rel="modulepreload" crossorigin href="./assets/seal-DiwH7SP4.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-CezeBiqG.css">
+  <script type="module" crossorigin src="./assets/main-BymR_NAd.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-4nA5LRJ4.js">
+  <link rel="modulepreload" crossorigin href="./assets/mascot-D44NVElp.js">
+  <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-DjzkbV62.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -77,6 +80,7 @@
       <div class="hp" aria-label="체력"><div id="hp-bar"></div></div>
       <button id="btn-pause" class="icon" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
     </div>
+    <img id="mascot" class="mascot" alt="" aria-hidden="true" />
     <div id="combo" class="combo"></div>
     <div id="judge-text" class="judge-text"></div>
     <div id="judge-sub" class="judge-sub"></div>
@@ -112,6 +116,7 @@
   </section>
 
   <section id="result" class="screen overlay">
+    <div class="res-mascot"><img id="res-mascot" alt="" /><p id="res-line" class="bubble"></p></div>
     <p id="res-rank" class="rank"></p>
     <p id="res-acc" class="acc"></p>
     <p id="res-detail" class="hint"></p>
