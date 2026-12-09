@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-COgK2aWE.js"></script>
+  <script type="module" crossorigin src="./assets/main-D5Q_Sudm.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-BIZm2VOp.js">
-  <link rel="modulepreload" crossorigin href="./assets/fever-CjdhDRJZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-trg_7ira.js">
+  <link rel="modulepreload" crossorigin href="./assets/level-B3caUTUG.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-DpttUutt.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-ByBx-6ab.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -41,6 +41,7 @@
 
   <section id="modes" class="screen">
     <h2 class="select-title">무엇을 할까요?</h2>
+    <p id="lv-line" class="lv-line"></p>
     <div class="modes">
       <button id="mode-story" class="mode-card"><b>이야기</b><span id="mode-story-sub"></span></button>
       <button id="mode-box" class="mode-card"><b>음악만 즐기기</b><span id="mode-box-sub"></span></button>
@@ -82,6 +83,8 @@
       <label id="vibrate-row" hidden><input id="set-vibrate" type="checkbox" /> 칠 때 진동</label>
       <p>박자 보정 <output id="out-offset"></output> <button id="btn-recalib" class="link">다시 맞추기</button></p>
       <label id="mirror-row" hidden><input id="set-mirror" type="checkbox" /> 좌우 반전 (트리 완성 기념)</label>
+      <label><input id="set-random" type="checkbox" /> 랜덤 (곡마다 네 줄 순서 섞기)</label>
+      <label><input id="set-duo" type="checkbox" /> 둘이 하기 (왼쪽 두 줄 D F 대 오른쪽 두 줄 J K, 중간 탈락 없음)</label>
       <p class="set-more"><button id="btn-credits" class="link">만든 사람·출처</button> <button id="btn-reset-settings" class="link">설정 되돌리기</button> <button id="btn-reset-progress" class="link danger">기록 모두 지우기</button></p>
     </details>
   </section>
@@ -89,11 +92,13 @@
   <section id="play" class="screen">
     <div class="hud">
       <div class="hp" aria-label="체력"><div id="hp-bar"></div></div>
+      <span id="hud-duo" class="hud-duo" aria-hidden="true" hidden></span>
       <span class="hud-scores" aria-hidden="true"><span id="hud-score"></span><span id="hud-pace" class="hud-pace"></span></span>
       <button id="btn-pause" class="icon" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
     </div>
     <canvas id="mascot" class="mascot mascot3d" aria-hidden="true"></canvas>
     <div id="fever" class="fever" aria-hidden="true">FEVER</div>
+    <div id="combo-banner" class="combo-banner" aria-live="polite"></div>
     <div id="combo" class="combo"></div>
     <div id="judge-text" class="judge-text"></div>
     <div id="judge-sub" class="judge-sub"></div>
@@ -134,6 +139,8 @@
     <p id="res-rank" class="rank"></p>
     <p class="res-score"><span id="res-score"></span> <span id="res-badge" class="res-badge"></span></p>
     <p id="res-best" class="res-best"></p>
+    <p id="res-xp" class="res-best"></p>
+    <p id="res-duo" class="res-duo" hidden></p>
     <p id="res-acc" class="acc"></p>
     <p id="res-detail" class="hint"></p>
     <p id="res-tendency" class="hint"></p>
@@ -143,6 +150,8 @@
     <div class="col">
       <button id="btn-next" class="primary">다음으로</button>
       <button id="btn-res-retry" class="ghost">다시 하기</button>
+      <button id="btn-card" class="link">기록 카드 저장</button>
+      <p id="card-status" class="hint" aria-live="polite"></p>
     </div>
   </section>
 
