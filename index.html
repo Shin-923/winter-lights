@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-BymR_NAd.js"></script>
+  <script type="module" crossorigin src="./assets/main-jVvNQkP1.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-4nA5LRJ4.js">
-  <link rel="modulepreload" crossorigin href="./assets/mascot-D44NVElp.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-C7tE-LvF.js">
+  <link rel="modulepreload" crossorigin href="./assets/fever-SU6Rvwnl.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-DjzkbV62.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-K9X03qV2.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -53,10 +53,18 @@
       <button id="box-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h2 class="select-title">음악만 즐기기</h2>
     </div>
+    <div id="orn" class="orn" aria-hidden="true"></div>
+    <div id="orn-pick" class="orn-pick">
+      <button id="orn-prev" class="icon" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="orn-info" aria-live="polite"><b id="orn-title"></b><small id="orn-sub"></small></div>
+      <button id="orn-next" class="icon" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button id="orn-play" class="primary">이 곡 플레이</button>
     <div id="box-cats" class="chips" role="tablist" aria-label="카테고리"></div>
     <div id="box-levels" class="seg" role="radiogroup" aria-label="난이도"></div>
     <ol id="box-list" class="stages songs"></ol>
     <p id="box-empty" class="hint" hidden></p>
+    <button id="box-view" class="link"></button>
   </section>
 
   <section id="select" class="screen">
@@ -80,7 +88,8 @@
       <div class="hp" aria-label="체력"><div id="hp-bar"></div></div>
       <button id="btn-pause" class="icon" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
     </div>
-    <img id="mascot" class="mascot" alt="" aria-hidden="true" />
+    <canvas id="mascot" class="mascot mascot3d" aria-hidden="true"></canvas>
+    <div id="fever" class="fever" aria-hidden="true">FEVER</div>
     <div id="combo" class="combo"></div>
     <div id="judge-text" class="judge-text"></div>
     <div id="judge-sub" class="judge-sub"></div>
@@ -116,7 +125,8 @@
   </section>
 
   <section id="result" class="screen overlay">
-    <div class="res-mascot"><img id="res-mascot" alt="" /><p id="res-line" class="bubble"></p></div>
+    <div class="res-mascot"><canvas id="res-mascot" class="mascot3d" aria-hidden="true"></canvas><p id="res-line" class="bubble"></p></div>
+    <canvas id="res-rank3d" class="rank3d" aria-hidden="true"></canvas>
     <p id="res-rank" class="rank"></p>
     <p id="res-acc" class="acc"></p>
     <p id="res-detail" class="hint"></p>

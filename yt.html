@@ -2,31 +2,46 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d1322" />
   <title>유튜브 곡 시험</title>
-  <style>html,body{color:#eef3f7;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0d1322;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}#wrap{flex-direction:column;height:100dvh;display:flex}#video{aspect-ratio:16/9;background:#000;flex:none;width:100%;min-height:200px;max-height:42dvh}#video iframe{border:0;width:100%;height:100%;display:block}#stage{touch-action:none;flex:1;min-height:0;position:relative}#gl{width:100%;height:100%;display:block}#hud{text-align:center;pointer-events:none;position:absolute;inset:.6rem 0 auto}#title{opacity:.85;min-height:1.2rem;font-size:.9rem}#judge{color:#ffcf7a;min-height:1.6rem;font-size:1.3rem;font-weight:700}#combo{opacity:.85;min-height:1.2rem;font-size:.95rem}#bar{padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));background:#141c30;flex-wrap:wrap;flex:none;align-items:center;gap:.4rem;font-size:.85rem;display:flex}#bar button{font:inherit;color:#2a2320;background:#ffcf7a;border:0;border-radius:10px;min-height:44px;padding:0 .9rem}#bar button.sub{color:#eef3f7;background:#273150}#bar button:disabled{opacity:.4}[hidden]{display:none!important}#bar label{align-items:center;gap:.3rem;display:flex}#bar select{font:inherit;border:0;border-radius:8px;min-height:36px}#mascot{pointer-events:none;width:clamp(56px,12vw,84px);animation:2.4s ease-in-out infinite float;position:absolute;top:.4rem;right:.5rem}#mascot.bop{animation:.5s cubic-bezier(.2,.9,.3,1.4) hop}@keyframes float{50%{transform:translateY(-4px)}}@keyframes hop{40%{transform:translateY(-14px)scale(1.08)}}@media (prefers-reduced-motion:reduce){#mascot,#mascot.bop{animation:none}}#bar input{width:4.2rem;font:inherit;border:0;border-radius:8px;min-height:36px;padding:0 .4rem}#status{opacity:.8;flex:100%}@media (orientation:landscape) and (height<=540px){#wrap{grid-template-rows:auto 1fr;grid-template-columns:minmax(356px,42vw) 1fr;display:grid}#video{grid-area:1/1;max-height:none}#bar{grid-area:2/1;align-content:start}#stage{grid-area:1/2/3}}</style>
-  <script type="module" crossorigin src="./assets/yt-CWcLq4oF.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <style>:root{--night:#141c30;--night-deep:#0d1322;--pine:#1e4638;--bulb:#ffcf7a;--berry:#c8434b;--snow:#eef3f7;--frost:#8fb8de;--paper:#fbf4e6;--ink:#2a2320;--hand:"Nanum Pen Script", cursive;--ease-out:cubic-bezier(.22, 1, .36, 1)}[hidden]{display:none!important}html,body{background:var(--night-deep);height:100%;color:var(--snow);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;font-family:Gowun Dodum,system-ui,sans-serif;overflow:hidden}#wrap{background:radial-gradient(120% 60% at 50% 0%, #1d2a48 0%, var(--night-deep) 70%);flex-direction:column;height:100dvh;display:flex}#frame{margin:max(.5rem, env(safe-area-inset-top)) .6rem 0;background:linear-gradient(90deg, var(--bulb), var(--berry), var(--snow), var(--frost), var(--bulb));background-size:300% 100%;border-radius:16px;flex:none;padding:5px;animation:8s linear infinite garland;box-shadow:0 0 22px #ffcf7a47}@keyframes garland{to{background-position:-300% 0}}#video{aspect-ratio:16/9;background:#000;border-radius:11px;width:100%;min-height:200px;max-height:40dvh;overflow:hidden}#video iframe{border:0;width:100%;height:100%;display:block}#stage{touch-action:none;flex:1;min-height:0;position:relative}#gl{width:100%;height:100%;display:block}#hud{text-align:center;pointer-events:none;position:absolute;inset:.5rem 0 auto}#title{font-family:var(--hand);color:var(--paper);opacity:.92;text-shadow:0 2px 8px #0009;min-height:1.5rem;font-size:1.35rem}#judge{font-family:var(--hand);text-shadow:0 0 14px;min-height:2.2rem;font-size:2rem}#judge.perfect{color:var(--bulb)}#judge.great{color:#a8f0c0}#judge.good{color:var(--frost)}#judge.miss{color:#ff8f9a}#judge.pop{animation:pop .22s var(--ease-out)}@keyframes pop{0%{scale:1.35}}#combo{font-family:var(--hand);color:var(--snow);min-height:1.8rem;font-size:1.6rem}.fever{font-family:var(--hand);letter-spacing:.08em;pointer-events:none;opacity:0;background:linear-gradient(90deg,#ffcf7a,#ff8fb1,#b9a6ff,#8fd8ff,#a8f0c0,#ffcf7a) 0 0/200% 100%;color:#0000;filter:drop-shadow(0 0 12px #ffcf7a99);transition:opacity .25s, scale .35s var(--ease-out);-webkit-background-clip:text;background-clip:text;font-size:clamp(2rem,8vw,3rem);position:absolute;top:5.6rem;left:50%;translate:-50%;scale:.6}.fever.on{opacity:1;animation:1.6s linear infinite flow,.5s ease-in-out infinite alternate beat;scale:1}@keyframes flow{to{background-position:-200% 0}}@keyframes beat{to{scale:1.06}}#mascot{aspect-ratio:1;pointer-events:none;width:clamp(64px,14vw,96px);position:absolute;top:.3rem;right:.4rem}#result{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:#0d1322b3;place-items:center;display:grid;position:absolute;inset:0}#result .card{text-align:center;flex-direction:column;align-items:center;gap:.35rem;padding:.6rem 1rem 1rem;display:flex}#res-rank3d{aspect-ratio:1;width:clamp(110px,30vw,150px);margin:-.4rem 0 -.6rem}.res-top{align-items:center;gap:.5rem;display:flex}#res-mascot{aspect-ratio:1;width:84px}.bubble{color:var(--ink);background:#ffffffeb;border-radius:14px;max-width:13rem;margin:0;padding:.45rem .8rem;font-size:.95rem}#res-acc{margin:0;font-size:1.05rem}#res-detail{opacity:.75;margin:0;font-size:.85rem}.res-btns{gap:.6rem;margin-top:.4rem;display:flex}.sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden;position:absolute!important}#bar{padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#0d1322eb;border-top:1px solid #eef3f714;flex-wrap:wrap;flex:none;justify-content:center;align-items:center;gap:.45rem;font-size:.85rem;display:flex}button{font:inherit;cursor:pointer;min-height:44px;color:var(--snow);background:0 0;border:1px solid #eef3f759;border-radius:999px;padding:0 1.1rem;transition:transform .12s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}button.primary{background:var(--bulb);color:var(--ink);border-color:var(--bulb);padding:0 1.8rem;font-size:1rem;box-shadow:0 6px 20px #ffcf7a40}button:disabled{opacity:.4}#bar label{opacity:.85;align-items:center;gap:.3rem;display:flex}#bar select,#bar input{font:inherit;min-height:36px;color:var(--snow);background:#eef3f714;border:1px solid #eef3f740;border-radius:10px;padding:0 .4rem}#bar input{width:4.2rem}#status{text-align:center;opacity:.7;flex:100%;font-size:.82rem}@media (prefers-reduced-motion:reduce){#frame,.fever.on,#judge.pop{animation:none}}@media (orientation:landscape) and (aspect-ratio>=13/10){#wrap{grid-template-rows:auto 1fr;grid-template-columns:minmax(356px,42vw) 1fr;display:grid}#frame{margin:max(.4rem, env(safe-area-inset-top)) .4rem 0 max(.4rem, env(safe-area-inset-left));grid-area:1/1}#video{max-height:none}#bar{background:0 0;border:0;grid-area:2/1;align-content:start}#stage{grid-area:1/2/3}}</style>
+  <script type="module" crossorigin src="./assets/yt-Bf25JDT1.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-4nA5LRJ4.js">
-  <link rel="modulepreload" crossorigin href="./assets/mascot-D44NVElp.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-C7tE-LvF.js">
+  <link rel="modulepreload" crossorigin href="./assets/fever-SU6Rvwnl.js">
   <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
 </head>
 <body>
   <div id="wrap">
-    <div id="video"><div id="player"></div></div>
+    <div id="frame"><div id="video"><div id="player"></div></div></div>
     <div id="stage">
       <canvas id="gl"></canvas>
-      <img id="mascot" alt="" aria-hidden="true" />
+      <canvas id="mascot" class="mascot3d" aria-hidden="true"></canvas>
       <div id="hud"><div id="title"></div><div id="judge"></div><div id="combo"></div></div>
+      <div id="fever" class="fever" aria-hidden="true">FEVER</div>
+      <div id="result" hidden>
+        <div class="card" role="status">
+          <div class="res-top"><canvas id="res-mascot" class="mascot3d" aria-hidden="true"></canvas><p id="res-line" class="bubble"></p></div>
+          <canvas id="res-rank3d" aria-hidden="true"></canvas>
+          <p id="res-rank" class="sr-only"></p>
+          <p id="res-acc"></p>
+          <p id="res-detail"></p>
+          <div class="res-btns"><button id="res-retry" class="primary">다시 하기</button><button id="res-list">목록으로</button></div>
+        </div>
+      </div>
     </div>
     <div id="bar">
-      <button id="back" class="sub" hidden>목록으로</button>
-      <button id="play" disabled>플레이</button>
-      <button id="listen" class="sub">자동 노트 (마이크)</button>
-      <button id="rec" class="sub">노트 녹음</button>
-      <button id="stop" class="sub" disabled>멈춤</button>
-      <button id="copy" class="sub" disabled>노트 복사</button>
+      <button id="back" hidden>목록으로</button>
+      <button id="play" class="primary" disabled>플레이</button>
+      <button id="listen">자동 노트 (마이크)</button>
+      <button id="rec">노트 녹음</button>
+      <button id="stop" disabled>멈춤</button>
+      <button id="copy" disabled>노트 복사</button>
       <label id="rate-row">녹음 속도 <select id="rate"><option value="1">1배</option><option value="0.75" selected>0.75배</option><option value="0.5">0.5배</option></select></label>
       <label>박자 보정 <input id="offset" type="number" step="10" value="0" />ms</label>
       <div id="status">영상을 불러오는 중…</div>
