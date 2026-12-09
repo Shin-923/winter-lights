@@ -7,14 +7,14 @@
   <title>크리스마스 리듬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-jVvNQkP1.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-BMBWZHHl.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-C7tE-LvF.js">
-  <link rel="modulepreload" crossorigin href="./assets/fever-SU6Rvwnl.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-BjBYBtPo.js">
+  <link rel="modulepreload" crossorigin href="./assets/fever-C9ovid8P.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-K9X03qV2.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-r0MzTFWF.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -31,7 +31,7 @@
   <section id="calib" class="screen">
     <h2>박자 맞추기</h2>
     <p>종소리가 울릴 때마다 화면을 두드려주세요.<br />폰마다 소리가 늦게 나오는 정도가 달라서 한 번 맞춰야 해요.</p>
-    <div id="calib-pad" class="pad" role="button" tabindex="0">여기를 두드리기</div>
+    <div id="calib-pad" class="pad" role="button" tabindex="0">여기를 두드리기<small class="pc-hint">키보드는 스페이스</small></div>
     <p id="calib-status" class="hint" aria-live="polite"></p>
     <div class="row">
       <button id="btn-calib-go" class="primary">시작</button>
@@ -64,7 +64,7 @@
     <div id="box-levels" class="seg" role="radiogroup" aria-label="난이도"></div>
     <ol id="box-list" class="stages songs"></ol>
     <p id="box-empty" class="hint" hidden></p>
-    <button id="box-view" class="link"></button>
+    <button id="box-view" class="link">목록으로 보기</button>
   </section>
 
   <section id="select" class="screen">
@@ -80,6 +80,7 @@
       <label><input id="set-hitsound" type="checkbox" /> 칠 때 종소리</label>
       <p>박자 보정 <output id="out-offset"></output> <button id="btn-recalib" class="link">다시 맞추기</button></p>
       <label id="mirror-row" hidden><input id="set-mirror" type="checkbox" /> 좌우 반전 (트리 완성 기념)</label>
+      <p class="set-more"><button id="btn-credits" class="link">만든 사람·출처</button> <button id="btn-reset-settings" class="link">설정 되돌리기</button> <button id="btn-reset-progress" class="link danger">기록 모두 지우기</button></p>
     </details>
   </section>
 
@@ -147,6 +148,17 @@
     <button id="btn-ach-back" class="ghost">돌아가기</button>
   </section>
 
+  <section id="credits" class="screen overlay">
+    <h2 class="select-title">만든 사람·출처</h2>
+    <dl class="credits">
+      <dt>만든 사람</dt><dd id="cred-from"></dd>
+      <dt>글꼴</dt><dd>고운돋움, 나눔손글씨 펜 — SIL Open Font License 1.1 (Google Fonts)</dd>
+      <dt>3D</dt><dd>three.js — MIT License</dd>
+      <dt>음악</dt><dd>캐롤은 저작권이 끝난 옛 노래를 이 게임에서 새로 연주했어요. 유튜브 곡은 각 공식 채널의 영상을 유튜브 플레이어로 그대로 재생해요.</dd>
+    </dl>
+    <button id="btn-credits-back" class="ghost">돌아가기</button>
+  </section>
+
   <section id="ending" class="screen">
     <article class="letter end-letter" aria-live="polite">
       <p id="end-to" class="end-to"></p>
@@ -159,6 +171,6 @@
     </div>
     <p id="save-status" class="hint" aria-live="polite"></p>
   </section>
-
+
 </body>
 </html>
