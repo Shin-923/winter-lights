@@ -7,14 +7,14 @@
   <title>크리스마스 리듬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-BMBWZHHl.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-XaXytvGq.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-BjBYBtPo.js">
-  <link rel="modulepreload" crossorigin href="./assets/fever-C9ovid8P.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-C05cmR63.js">
+  <link rel="modulepreload" crossorigin href="./assets/fever-DhkZEO6F.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-r0MzTFWF.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-tDp-Gn1L.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -78,6 +78,8 @@
       <summary>설정</summary>
       <label>노트 속도 <input id="set-speed" type="range" min="1" max="10" step="1" /> <output id="out-speed"></output></label>
       <label><input id="set-hitsound" type="checkbox" /> 칠 때 종소리</label>
+      <label><input id="set-uisound" type="checkbox" /> 버튼·결과 효과음</label>
+      <label id="vibrate-row" hidden><input id="set-vibrate" type="checkbox" /> 칠 때 진동</label>
       <p>박자 보정 <output id="out-offset"></output> <button id="btn-recalib" class="link">다시 맞추기</button></p>
       <label id="mirror-row" hidden><input id="set-mirror" type="checkbox" /> 좌우 반전 (트리 완성 기념)</label>
       <p class="set-more"><button id="btn-credits" class="link">만든 사람·출처</button> <button id="btn-reset-settings" class="link">설정 되돌리기</button> <button id="btn-reset-progress" class="link danger">기록 모두 지우기</button></p>
@@ -171,6 +173,6 @@
     </div>
     <p id="save-status" class="hint" aria-live="polite"></p>
   </section>
-
+
 </body>
 </html>
