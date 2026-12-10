@@ -8,13 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-DPWg8GOJ.js"></script>
+  <script type="module" crossorigin src="./assets/main-DDApNBCc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
   <link rel="modulepreload" crossorigin href="./assets/scene-CzvjmLVF.js">
   <link rel="modulepreload" crossorigin href="./assets/level-CtGcJWZI.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-Crnx7er6.css">
+  <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
+  <link rel="modulepreload" crossorigin href="./assets/autochart-CL2cgzWE.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-D7kjXh0K.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -45,8 +47,24 @@
     <div class="modes">
       <button id="mode-story" class="mode-card"><b>이야기</b><span id="mode-story-sub"></span></button>
       <button id="mode-box" class="mode-card"><b>음악만 즐기기</b><span id="mode-box-sub"></span></button>
+      <button id="mode-mine" class="mode-card wide"><b>내 소리로</b><span>노래·박수·목소리를 녹음하면 그 소리가 노트가 돼요</span></button>
     </div>
     <button id="mode-tut" class="link">처음이라면: 연습하기</button>
+  </section>
+
+  <section id="mine" class="screen">
+    <div class="box-head">
+      <button id="mine-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 class="select-title">내 소리로</h2>
+    </div>
+    <p class="mine-help">노래를 부르거나, 박수를 치거나, 하고 싶은 말을 해보세요.<br />소리가 또렷한 자리마다 노트가 생겨요. (최대 60초, 녹음은 이 기기 밖으로 나가지 않아요)</p>
+    <button id="mine-rec" class="mine-rec" aria-label="녹음 시작"><span></span></button>
+    <p id="mine-time" class="mine-time">0:00</p>
+    <p id="mine-status" class="mine-status" role="status"></p>
+    <div class="row">
+      <button id="mine-play" class="primary" hidden>이 소리로 플레이</button>
+      <button id="mine-listen" class="ghost" hidden>들어보기</button>
+    </div>
   </section>
 
   <section id="box" class="screen">
