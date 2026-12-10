@@ -7,16 +7,16 @@
   <title>크리스마스 리듬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-CnSKlN5s.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-MzQ2jyAT.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-REpp0sjX.js">
-  <link rel="modulepreload" crossorigin href="./assets/level-C1Wge_WC.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-k8vJ5NAv.js">
+  <link rel="modulepreload" crossorigin href="./assets/level-CgM8mF71.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
   <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
   <link rel="modulepreload" crossorigin href="./assets/autochart-CL2cgzWE.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-CPMeHSTL.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-BNo4texD.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -86,12 +86,26 @@
     <button id="box-view" class="link">목록으로 보기</button>
   </section>
 
+  <section id="village" class="screen">
+    <div class="box-head">
+      <button id="village-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 class="select-title">불이 켜질 날들</h2>
+      <button id="village-list" class="link">목록으로 보기</button>
+    </div>
+    <p id="village-hint" class="hint">화면을 누르면 그쪽으로 걸어가요 · 키보드는 방향키</p>
+    <div id="v-card" class="v-card" hidden>
+      <p id="v-title" class="v-title"></p>
+      <p id="v-sub" class="hint"></p>
+      <button id="v-go" class="primary">들어가기</button>
+    </div>
+  </section>
+
   <section id="select" class="screen">
     <div class="box-head">
       <button id="select-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h2 class="select-title">불이 켜질 날들</h2>
     </div>
-    <p class="select-sub"><span id="select-progress" class="hint"></span> <button id="btn-letters" class="link">편지함</button> <button id="btn-ach" class="link">업적</button></p>
+    <p class="select-sub"><span id="select-progress" class="hint"></span> <button id="select-village" class="link">마을로</button> <button id="btn-letters" class="link">편지함</button> <button id="btn-ach" class="link">업적</button></p>
     <ol id="stage-list" class="stages"></ol>
     <details class="settings">
       <summary>설정</summary>
@@ -215,6 +229,6 @@
     <p class="fog-hint" role="status"></p>
     <button id="fog-close" class="ghost">닫기</button>
   </section>
-
+
 </body>
 </html>
