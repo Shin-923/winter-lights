@@ -8,15 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-DinzGYAP.js"></script>
+  <script type="module" crossorigin src="./assets/main-C0xZ9iAW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-DIgLa37M.js">
-  <link rel="modulepreload" crossorigin href="./assets/level-BpAmQpBe.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-99PBXRor.js">
+  <link rel="modulepreload" crossorigin href="./assets/level-Dc6MA63q.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
   <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
   <link rel="modulepreload" crossorigin href="./assets/autochart-CL2cgzWE.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-D7kjXh0K.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-CPMeHSTL.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -159,6 +159,7 @@
     <p id="res-best" class="res-best"></p>
     <p id="res-xp" class="res-best"></p>
     <p id="res-duo" class="res-duo" hidden></p>
+    <p id="res-ghost" class="res-duo" hidden></p>
     <p id="res-acc" class="acc"></p>
     <p id="res-detail" class="hint"></p>
     <p id="res-tendency" class="hint"></p>
@@ -169,6 +170,7 @@
       <button id="btn-next" class="primary">다음으로</button>
       <button id="btn-res-retry" class="ghost">다시 하기</button>
       <button id="btn-card" class="link">기록 카드 저장</button>
+      <button id="btn-ghost" class="link" hidden>이 기록을 고스트로 저장</button>
       <p id="card-status" class="hint" aria-live="polite"></p>
     </div>
   </section>
@@ -201,8 +203,15 @@
       <button id="btn-save" class="primary">편지 이미지로 저장</button>
       <button id="btn-end-back" class="ghost">스테이지 목록</button>
     </div>
+    <button id="btn-fog" class="link" hidden>창문에 입김을 불어볼래요?</button>
     <button id="btn-capsule" class="link" hidden></button>
     <p id="save-status" class="hint" aria-live="polite"></p>
+  </section>
+
+  <section id="fog" class="fog" hidden>
+    <canvas aria-label="김 서린 창문"></canvas>
+    <p class="fog-hint" role="status"></p>
+    <button id="fog-close" class="ghost">닫기</button>
   </section>
 
 </body>
