@@ -8,15 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-DdJ5sUhM.js"></script>
+  <script type="module" crossorigin src="./assets/main-DibV83m0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-B1UUTYRd.js">
-  <link rel="modulepreload" crossorigin href="./assets/scene-DW51xFPE.js">
-  <link rel="modulepreload" crossorigin href="./assets/level-jMZT_4FT.js">
+  <link rel="modulepreload" crossorigin href="./assets/scene-pXKbg509.js">
+  <link rel="modulepreload" crossorigin href="./assets/level-DNV2WoK0.js">
   <link rel="modulepreload" crossorigin href="./assets/seal-Cpa1ye-y.js">
   <link rel="modulepreload" crossorigin href="./assets/chart-DmPNFxF-.js">
   <link rel="modulepreload" crossorigin href="./assets/autochart-CL2cgzWE.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-CB_av6Lq.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-3TbGlE-L.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -90,6 +90,7 @@
     <div class="box-head">
       <button id="village-back" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h2 class="select-title">불이 켜질 날들</h2>
+      <button id="village-look" class="link">꾸미기</button>
       <button id="village-list" class="link">목록으로 보기</button>
     </div>
     <p id="village-hint" class="hint">화면을 누르면 그쪽으로 걸어가요 · 키보드는 방향키</p>
@@ -97,6 +98,11 @@
       <p id="v-title" class="v-title"></p>
       <p id="v-sub" class="hint"></p>
       <button id="v-go" class="primary">들어가기</button>
+    </div>
+    <div id="look-panel" class="look-panel" hidden>
+      <div id="look-cats" class="chips" role="tablist" aria-label="꾸밀 곳"></div>
+      <div id="look-opts" class="look-opts" role="radiogroup"></div>
+      <button id="look-done" class="primary">다 꾸몄어요</button>
     </div>
   </section>
 
